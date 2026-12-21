@@ -1,4 +1,36 @@
-# Studio Management UI
+# Pulse Studio Yönetim Paneli
+
+- Hazırlayan: Emir Eymür
+- Ders: BPR215 İnternet Programcılığı I
+- Kullanıcı: Stüdyo yöneticisi
+
+## Salonlar ve dersler
+
+- Salon 1: Reformer
+- Salon 2: Mat Pilates
+- Salon 3: Yoga
+
+Pulse Studio, pilates ve yoga dersleri veren bir stüdyonun yönetim panelidir. Yönetici bugünkü dersleri, üyeleri, eğitmenleri ve aidatları tek ekrandan takip eder.
+
+## Teknik bilgiler
+
+- Node.js: 22.12 veya üzeri (geliştirmede v26.15.0) | npm: 11.21.3
+- react: 19.3.1 | react-dom: 19.3.1
+- vite: 8.4.1 | @vitejs/plugin-react: 6.3.1
+- Dil ve stil: JavaScript, JSX, CSS
+- Branch'ler: main, developer
+- Backend: [Studio Management API](https://github.com/goncakoprulu/studio-management-api) (.NET 10, `http://localhost:5050`)
+
+## Arayüzde yaptığım değişiklikler (developer branch)
+
+- Sol menü (`Sidebar`) ve üst çubuk (`Toolbar`) kaldırıldı; yerine üstte yatay menü `TopNav.jsx` yazıldı. Mobilde menü hamburger düğmesiyle açılır.
+- `studio-theme.css` pembe-mor "enerjik fitness" temasıyla baştan yazıldı. Renkler dosyanın başındaki CSS değişkenlerinde (`--pink`, `--violet`, `--ink`).
+- Stüdyo adı `src/data/studioData.js` dosyasından gelir; menü, alt bilgi ve sekme başlığı bu dosyayı okur.
+- Servisler, `api.js` ve backend değiştirilmedi; tüm API istekleri önceki gibi çalışır.
+
+---
+
+## Proje hakkında (başlangıç README)
 
 İzmir Tınaztepe Üniversitesi BPR215 dersinde kullanılan React + Vite stüdyo yönetim paneli. Genel Bakış, Ders Programı, Üyeler ve üye işlemleri, Salonlar, Eğitmenler ve Ders Türleri ekranlarını içerir.
 
@@ -21,12 +53,13 @@ Doğrulamak için Swagger’da `GET /api/members/getMembers` isteğini çalışt
 ## Dosya düzeni
 
 - `src/pages/`: Sayfaların içerikleri ve ekran akışları.
-- `src/layouts/DashboardLayout.jsx`: Menü, üst bar, sayfa içeriği ve footer için ortak yerleşim.
-- `src/components/`: Sidebar, StatCard ve ScheduleTable gibi tekrar kullanılan parçalar.
+- `src/layouts/DashboardLayout.jsx`: Üst menü (TopNav), sayfa içeriği ve footer için ortak yerleşim; mobilde menünün açılıp kapanmasını yönetir.
+- `src/components/`: TopNav, StatCard ve ScheduleTable gibi tekrar kullanılan parçalar.
 - `src/services/`: İstek adresleri, HTTP yöntemleri ve gönderilecek veri; her konu kendi servisinde.
   - `dashboard.service.js` genel bakış özetini, `session.service.js` ders programını ve oturum işlemlerini yönetir.
   - `member.service.js` üyeler, ders kayıtları ve aidatları; `trainer.service.js` eğitmenleri ve ücretlerini yönetir.
   - `catalog.service.js` salonları ve ders türlerini listeler.
+- `src/data/studioData.js`: Stüdyonun adı; menü, alt bilgi ve sekme başlığı buradan okur.
 - `src/api.js`: Ortak API adresi, HTTP isteği ve hata işleme.
 - `src/hooks/useResource.js`: Bir servis fonksiyonunu çalıştırır; yükleme, hata, iptal ve yenileme durumlarını yönetir.
 - `src/studio-theme.css`: Renk, tipografi ve ortak görsel kimlik.
