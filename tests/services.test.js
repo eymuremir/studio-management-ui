@@ -18,6 +18,7 @@ import {
   deleteMember, deleteMemberLesson, updateMember, updateMemberDue, updateMemberLessons, updateMemberMonthlyFee,
 } from '../src/services/member.service.js';
 import { createDue, deleteDue, getDues, updateDueStatus } from '../src/services/due.service.js';
+import { collectionCsvUrl, getCollectionReport } from '../src/services/report.service.js';
 
 const sessionValues = { date: '2026-12-17', time: '19:30', lessonTypeId: '2', roomId: '3', trainerId: '4' };
 const sessionBody = { date: '2026-12-17', time: '19.30', lessonTypeId: 2, roomId: 3, trainerId: 4 };
@@ -56,6 +57,7 @@ const cases = [
   ['due creation', () => createDue({ memberId: '3', period: '2026-12', amount: '1000', isPaid: false }), '/api/dues/createDue', 'POST', { memberId: 3, period: '2026-12', amount: 1000, isPaid: false }],
   ['due status update', () => updateDueStatus(3, '2026-12', true), '/api/dues/updateDueStatus/3/2026-12', 'PUT', { isPaid: true }],
   ['due delete', () => deleteDue(3, '2026-12'), '/api/dues/deleteDue/3/2026-12', 'DELETE'],
+  ['collection report', () => getCollectionReport('2026-12-21'), '/api/reports/getCollectionReport?date=2026-12-21'],
   ['member lessons', () => getMemberLessons(1), '/api/members/getMemberLessons/1'],
   ['empty member lessons update', () => updateMemberLessons(1, []), '/api/members/updateMemberLessons/1', 'PUT', { lessonTypeIds: [] }],
   ['member monthly fee', () => getMemberMonthlyFee(1), '/api/members/getMemberMonthlyFee/1'],
@@ -106,4 +108,8 @@ test('page and hook files do not own API endpoints or make requests directly', (
       assert.doesNotMatch(source, /\/api\/|\brequest\s*\(|\bfetch\s*\(/, name);
     }
   }
+});
+
+test('CSV download link points to the export endpoint', () => {
+  assert.equal(collectionCsvUrl('2026-12-21'), `${API_URL}/api/reports/exportCollectionCsv?date=2026-12-21`);
 });

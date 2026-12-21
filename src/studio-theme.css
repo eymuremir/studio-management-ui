@@ -152,7 +152,8 @@ tr:hover td { background: #fdf7fb; }
 
 /* ---------- 7. Ekran genişliğine göre ---------- */
 /* Orta ekranlarda menü bağlantıları ikinci satıra iner. */
-@media (max-width: 1279px) {
+/* 9 menü linki tek satıra 1440px ve üstünde sığar; daha darda linkler ikinci satıra iner. */
+@media (max-width: 1439px) {
   .topnav-bar { padding: 10px 26px 0; row-gap: 6px; }
   .topnav-links { order: 3; flex-basis: 100%; overflow-x: auto; padding-bottom: 10px; scrollbar-width: none; }
   .topnav-links::-webkit-scrollbar { display: none; }
@@ -216,3 +217,7 @@ tr:hover td { background: #fdf7fb; }
 .dues-create { border-top: 1px solid var(--border); }
 .dues-notice { margin: 0 24px 16px; }
 .dues-error .feedback { margin: 0 24px 16px; }
+/* Raporlar sayfası */
+.report-card { cursor: default; }
+.report-card:hover { transform: none; }
+.report-hint { align-self: center; margin: 0; }
