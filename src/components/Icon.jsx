@@ -1,6 +1,8 @@
 // Bir simge adı alır ve karşılık gelen SVG çizimini gösterir.
 const paths = {
   studio: 'M2 17c5-1 6-3 9-8 2-3 5-4 8-3l3 2M2 21c5-1 8-3 12-8 2-3 4-4 8-4',
+  report: 'M4 20V11M10 20V5M16 20v-6M21 20H3',
+  download: 'M12 4v11m-5-5 5 5 5-5M5 20h14',
   'member-add': 'M10 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M3 21v-2a4 4 0 0 1 4-4h6m6-4v8m-4-4h8',
   arrow: 'M5 12h14m-6-6 6 6-6 6',
   home: 'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',

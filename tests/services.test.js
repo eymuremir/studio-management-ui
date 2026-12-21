@@ -4,13 +4,21 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
 import { API_URL, ApiError } from '../src/api.js';
 import { getDashboardSummary } from '../src/services/dashboard.service.js';
-import { getLessonTypes, getRooms } from '../src/services/catalog.service.js';
-import { createSession, getSessionById, getSessions, getTodaySessions, updateSession } from '../src/services/session.service.js';
-import { getTrainerFee, getTrainers, updateTrainerFee } from '../src/services/trainer.service.js';
+import {
+  createLessonType, createRoom, deleteLessonType, deleteRoom, getLessonTypes, getRooms, updateLessonType, updateRoom,
+} from '../src/services/catalog.service.js';
+import {
+  createSession, deleteSession, getSessionById, getSessions, getTodaySessions, updateSession,
+} from '../src/services/session.service.js';
+import {
+  createTrainer, deleteTrainer, getTrainerFee, getTrainers, updateTrainer, updateTrainerFee,
+} from '../src/services/trainer.service.js';
 import {
   createMember, getMemberById, getMemberDue, getMemberLessons, getMemberMonthlyFee, getMembers,
-  updateMember, updateMemberDue, updateMemberLessons, updateMemberMonthlyFee,
+  deleteMember, deleteMemberLesson, updateMember, updateMemberDue, updateMemberLessons, updateMemberMonthlyFee,
 } from '../src/services/member.service.js';
+import { createDue, deleteDue, getDues, updateDueStatus } from '../src/services/due.service.js';
+import { collectionCsvUrl, getCollectionReport } from '../src/services/report.service.js';
 
 const sessionValues = { date: '2026-12-17', time: '19:30', lessonTypeId: '2', roomId: '3', trainerId: '4' };
 const sessionBody = { date: '2026-12-17', time: '19.30', lessonTypeId: 2, roomId: 3, trainerId: 4 };
@@ -19,6 +27,15 @@ const cases = [
   ['dashboard summary', () => getDashboardSummary(), '/api/dashboard/getDashboardSummary'],
   ['rooms', () => getRooms(), '/api/rooms/getRooms'],
   ['lesson types', () => getLessonTypes(), '/api/lesson-types/getLessonTypes'],
+  ['room creation', () => createRoom('  Denge Salonu '), '/api/rooms/createRoom', 'POST', { name: 'Denge Salonu' }],
+  ['room update', () => updateRoom(4, 'Salon 4'), '/api/rooms/updateRoom/4', 'PUT', { name: 'Salon 4' }],
+  ['room delete', () => deleteRoom(4), '/api/rooms/deleteRoom/4', 'DELETE'],
+  ['lesson type creation', () => createLessonType('Hip Hop'), '/api/lesson-types/createLessonType', 'POST', { name: 'Hip Hop' }],
+  ['lesson type update', () => updateLessonType(4, 'Yin Yoga'), '/api/lesson-types/updateLessonType/4', 'PUT', { name: 'Yin Yoga' }],
+  ['lesson type delete', () => deleteLessonType(4), '/api/lesson-types/deleteLessonType/4', 'DELETE'],
+  ['trainer creation', () => createTrainer(' Mert ', '575.5'), '/api/trainers/createTrainer', 'POST', { name: 'Mert', hourlyFee: 575.5 }],
+  ['trainer update', () => updateTrainer(5, 'Mert Hoca'), '/api/trainers/updateTrainer/5', 'PUT', { name: 'Mert Hoca' }],
+  ['trainer delete', () => deleteTrainer(5), '/api/trainers/deleteTrainer/5', 'DELETE'],
   ['trainers', () => getTrainers(), '/api/trainers/getTrainers'],
   ['trainer fee', () => getTrainerFee(2), '/api/trainers/getTrainerFee/2'],
   ['trainer fee update', () => updateTrainerFee(2, '400.25'), '/api/trainers/updateTrainerFee/2', 'PUT', { hourlyFee: 400.25 }],
@@ -32,6 +49,15 @@ const cases = [
   ['member detail', () => getMemberById(1), '/api/members/getMemberById/1'],
   ['member creation', () => createMember('  Ada Yılmaz  '), '/api/members/createMember', 'POST', { name: 'Ada Yılmaz' }],
   ['member update', () => updateMember(1, '  Ada Yılmaz  '), '/api/members/updateMember/1', 'PUT', { name: 'Ada Yılmaz' }],
+  ['member delete', () => deleteMember(7), '/api/members/deleteMember/7', 'DELETE'],
+  ['session delete', () => deleteSession(3), '/api/sessions/deleteSession/3', 'DELETE'],
+  ['member lesson delete', () => deleteMemberLesson(4, 2), '/api/members/deleteMemberLesson/4/2', 'DELETE'],
+  ['all dues', () => getDues(), '/api/dues/getDues'],
+  ['filtered dues', () => getDues({ period: '2026-12', status: 'pending' }), '/api/dues/getDues?period=2026-12&status=pending'],
+  ['due creation', () => createDue({ memberId: '3', period: '2026-12', amount: '1000', isPaid: false }), '/api/dues/createDue', 'POST', { memberId: 3, period: '2026-12', amount: 1000, isPaid: false }],
+  ['due status update', () => updateDueStatus(3, '2026-12', true), '/api/dues/updateDueStatus/3/2026-12', 'PUT', { isPaid: true }],
+  ['due delete', () => deleteDue(3, '2026-12'), '/api/dues/deleteDue/3/2026-12', 'DELETE'],
+  ['collection report', () => getCollectionReport('2026-12-21'), '/api/reports/getCollectionReport?date=2026-12-21'],
   ['member lessons', () => getMemberLessons(1), '/api/members/getMemberLessons/1'],
   ['empty member lessons update', () => updateMemberLessons(1, []), '/api/members/updateMemberLessons/1', 'PUT', { lessonTypeIds: [] }],
   ['member monthly fee', () => getMemberMonthlyFee(1), '/api/members/getMemberMonthlyFee/1'],
@@ -82,4 +108,8 @@ test('page and hook files do not own API endpoints or make requests directly', (
       assert.doesNotMatch(source, /\/api\/|\brequest\s*\(|\bfetch\s*\(/, name);
     }
   }
+});
+
+test('CSV download link points to the export endpoint', () => {
+  assert.equal(collectionCsvUrl('2026-12-21'), `${API_URL}/api/reports/exportCollectionCsv?date=2026-12-21`);
 });

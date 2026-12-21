@@ -3,6 +3,7 @@ import { useCallback, useState } from 'react';
 import { money, studioDate } from '../api.js';
 import { getLessonTypes } from '../services/catalog.service.js';
 import {
+  deleteMemberLesson,
   getMemberDue,
   getMemberLessons,
   getMemberMonthlyFee,
@@ -12,15 +13,32 @@ import {
   updateMemberMonthlyFee,
 } from '../services/member.service.js';
 import useResource from '../hooks/useResource.js';
-import { PageHeading, Resource } from '../components/Feedback.jsx';
+import { ErrorMessage, PageHeading, Resource } from '../components/Feedback.jsx';
 import EditForm, { amountField } from '../components/EditForm.jsx';
 import Icon from '../components/Icon.jsx';
+import DuesTracker from '../components/DuesTracker.jsx';
 
 function Lessons({ memberId }) {
   const options = useResource(getLessonTypes);
   const loadLessons = useCallback((options) => getMemberLessons(memberId, options), [memberId]);
   const lessons = useResource(loadLessons);
   const [notice, setNotice] = useState('');
+  const [removeError, setRemoveError] = useState(null);
+
+  async function removeLesson(lesson) {
+    // Sadece bu ders kaydı silinir; üye, oturumlar ve diğer dersleri korunur.
+    const ok = window.confirm(`${lesson.name} ders kaydı bu üyeden kaldırılsın mı? Üye ve diğer ders kayıtları korunur.`);
+    if (!ok) return;
+    setNotice('');
+    setRemoveError(null);
+    try {
+      await deleteMemberLesson(memberId, lesson.id);
+      setNotice(`${lesson.name} kaydı kaldırıldı.`);
+      lessons.reload();
+    } catch (error) {
+      setRemoveError(error);
+    }
+  }
   return (
     <section className="panel form-panel">
       <h2>Kayıtlı ders türleri</h2>
@@ -37,11 +55,26 @@ function Lessons({ memberId }) {
           <Resource resource={lessons}>
             {(data) => (
               <>
-                <p className="selection-summary">
-                  {data.lessons.length
-                    ? data.lessons.map((lesson) => lesson.name).join(' · ')
-                    : 'Bu üyenin henüz ders kaydı yok.'}
-                </p>
+                {data.lessons.length ? (
+                  <ul className="lesson-list">
+                    {data.lessons.map((lesson) => (
+                      <li key={lesson.id}>
+                        <span>{lesson.name}</span>
+                        <button
+                          type="button"
+                          className="text-button danger"
+                          onClick={() => removeLesson(lesson)}
+                          aria-label={`${lesson.name} kaydını kaldır`}
+                        >
+                          Kaydı kaldır
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="selection-summary">Bu üyenin henüz ders kaydı yok.</p>
+                )}
+                <ErrorMessage error={removeError} />
                 <EditForm
                   initial={{ lessonTypeIds: data.lessons.map((lesson) => lesson.id) }}
                   fields={[
@@ -68,7 +101,7 @@ function Lessons({ memberId }) {
   );
 }
 // Ayın aidatı üye numarası ve dönem bilgisiyle bulunur.
-function PeriodDue({ memberId, period }) {
+function PeriodDue({ memberId, period, onSaved }) {
   const loadDue = useCallback(
     (options) => getMemberDue(memberId, period, options),
     [memberId, period],
@@ -108,6 +141,7 @@ function PeriodDue({ memberId, period }) {
               await updateMemberDue(memberId, period, values);
               setNotice('Dönem tutarı ve ödeme durumu kaydedildi.');
               due.reload();
+              onSaved?.();
             }}
           />
         </>
@@ -115,7 +149,7 @@ function PeriodDue({ memberId, period }) {
     </Resource>
   );
 }
-function Dues({ memberId }) {
+function Dues({ memberId, onSaved }) {
   const loadMonthlyFee = useCallback(
     (options) => getMemberMonthlyFee(memberId, options),
     [memberId],
@@ -171,7 +205,7 @@ function Dues({ memberId }) {
           />
         </label>
         {/^\d{4}-(0[1-9]|1[0-2])$/.test(period) && Number(period.slice(0, 4)) > 0 ? (
-          <PeriodDue key={`${period}:${dueRevision}`} memberId={memberId} period={period} />
+          <PeriodDue key={`${period}:${dueRevision}`} memberId={memberId} period={period} onSaved={onSaved} />
         ) : (
           <div className="feedback empty">Ödeme bilgisi için geçerli bir dönem seçin.</div>
         )}
@@ -182,6 +216,7 @@ function Dues({ memberId }) {
 export default function MemberRecordsPage({ kind, memberId }) {
   const members = useResource(getMembers);
   const [revision, setRevision] = useState(0);
+  const [trackerRevision, setTrackerRevision] = useState(0);
   const isDues = kind === 'dues';
   return (
     <>
@@ -198,6 +233,7 @@ export default function MemberRecordsPage({ kind, memberId }) {
           onClick={() => {
             members.reload();
             setRevision((v) => v + 1);
+            setTrackerRevision((v) => v + 1);
           }}
         >
           <Icon name="refresh" size={17} />
@@ -211,6 +247,13 @@ export default function MemberRecordsPage({ kind, memberId }) {
             : items[0];
           return (
             <>
+              {isDues && (
+                <DuesTracker
+                  members={items}
+                  refreshKey={trackerRevision}
+                  onChanged={() => setRevision((v) => v + 1)}
+                />
+              )}
               <section className="panel filter-panel">
                 <label className="field member-picker">
                   <span>İşlem yapılacak üye</span>
@@ -233,7 +276,7 @@ export default function MemberRecordsPage({ kind, memberId }) {
               </section>
               {selected ? (
                 <div key={`${selected.id}:${revision}`}>
-                  {isDues ? <Dues memberId={selected.id} /> : <Lessons memberId={selected.id} />}
+                  {isDues ? <Dues memberId={selected.id} onSaved={() => setTrackerRevision((v) => v + 1)} /> : <Lessons memberId={selected.id} />}
                 </div>
               ) : (
                 <div className="feedback empty">

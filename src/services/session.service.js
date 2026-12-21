@@ -1,4 +1,4 @@
-// Ders oturumlarını okur, oluşturur ve günceller; program filtrelerini API’ye iletir.
+// Ders oturumlarını okur, oluşturur, günceller ve siler; program filtrelerini API’ye iletir.
 import { request } from '../api.js';
 
 export function getTodaySessions(options) {
@@ -35,4 +35,8 @@ export function createSession(values) {
 
 export function updateSession(id, values) {
   return request(`/api/sessions/updateSession/${id}`, { method: 'PUT', body: toSessionBody(values) });
+}
+
+export function deleteSession(sessionId) {
+  return request(`/api/sessions/deleteSession/${sessionId}`, { method: 'DELETE' });
 }

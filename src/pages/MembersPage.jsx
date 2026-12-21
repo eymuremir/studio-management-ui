@@ -1,8 +1,8 @@
 // Üye listesini, aramayı ve üye ekleme veya düzenleme ekranını yönetir.
 import { useCallback, useState } from 'react';
-import { createMember, getMemberById, getMembers, updateMember } from '../services/member.service.js';
+import { createMember, deleteMember, getMemberById, getMembers, updateMember } from '../services/member.service.js';
 import useResource from '../hooks/useResource.js';
-import { PageHeading, Resource } from '../components/Feedback.jsx';
+import { ErrorMessage, PageHeading, Resource } from '../components/Feedback.jsx';
 import EditForm, { nameField } from '../components/EditForm.jsx';
 import Icon from '../components/Icon.jsx';
 
@@ -35,6 +35,30 @@ export default function MembersPage({ startCreating = false }) {
   const [query, setQuery] = useState('');
   const [editing, setEditing] = useState(startCreating ? {} : null);
   const [notice, setNotice] = useState('');
+  const [deleteError, setDeleteError] = useState(null);
+  const [deletingId, setDeletingId] = useState(null);
+
+  async function handleDelete(member) {
+    // Silmeden önce kullanıcıya hangi kaydın (ad + numara) silineceği sorulur.
+    const ok = window.confirm(
+      `${member.name} (#${member.id}) silinsin mi?\nÜyenin ders kayıtları ve aidatları da silinir. Bu işlem geri alınamaz.`,
+    );
+    if (!ok) return;
+    setDeletingId(member.id);
+    setNotice('');
+    setDeleteError(null);
+    try {
+      const deleted = await deleteMember(member.id);
+      if (editing?.id === member.id) setEditing(null);
+      setNotice(`${deleted.name} (#${deleted.id}) silindi.`);
+      // Silme başarılı olunca liste API'den yeniden alınır; silinen kayıt geri gelmez.
+      members.reload();
+    } catch (error) {
+      setDeleteError(error);
+    } finally {
+      setDeletingId(null);
+    }
+  }
   return (
     <>
       <PageHeading
@@ -61,6 +85,7 @@ export default function MembersPage({ startCreating = false }) {
           {notice}
         </p>
       )}
+      <ErrorMessage error={deleteError} />
       {editing && (
         <MemberEditor
           key={editing.id || 'new'}
@@ -132,6 +157,14 @@ export default function MembersPage({ startCreating = false }) {
                             <a className="text-button" href={`#dues/${member.id}`}>
                               Aidatlar
                             </a>
+                            <button
+                              className="text-button danger"
+                              disabled={deletingId === member.id}
+                              onClick={() => handleDelete(member)}
+                              aria-label={`${member.name} (#${member.id}) üyesini sil`}
+                            >
+                              {deletingId === member.id ? 'Siliniyor…' : 'Sil'}
+                            </button>
                           </div>
                         </td>
                       </tr>

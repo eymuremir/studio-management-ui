@@ -1,16 +1,17 @@
 // Ders programını filtreler ve yeni veya mevcut oturumun formunu açar.
 import { useCallback, useState } from 'react';
-import { studioDate } from '../api.js';
+import { dateLabel, studioDate } from '../api.js';
 import { getLessonTypes, getRooms } from '../services/catalog.service.js';
 import {
   createSession,
+  deleteSession,
   getSessionById,
   getSessions,
   updateSession,
 } from '../services/session.service.js';
 import { getTrainers } from '../services/trainer.service.js';
 import useResource from '../hooks/useResource.js';
-import { PageHeading, Resource } from '../components/Feedback.jsx';
+import { ErrorMessage, PageHeading, Resource } from '../components/Feedback.jsx';
 import EditForm from '../components/EditForm.jsx';
 import ScheduleTable from '../components/ScheduleTable.jsx';
 import Icon from '../components/Icon.jsx';
@@ -101,6 +102,26 @@ export default function SessionsPage({ startCreating = false }) {
     [date, roomId],
   );
   const sessions = useResource(loadSessions);
+  const [deleteError, setDeleteError] = useState(null);
+
+  async function handleDelete(session) {
+    // Onayda ders, tarih, saat ve salon yazar; kullanıcı hangi oturumu sildiğini görür.
+    const ok = window.confirm(
+      `${session.lesson} · ${dateLabel(session.date)} ${session.time} · ${session.room} oturumu silinsin mi? Bu işlem geri alınamaz.`,
+    );
+    if (!ok) return;
+    setNotice('');
+    setDeleteError(null);
+    try {
+      await deleteSession(session.id);
+      if (editing?.id === session.id) setEditing(null);
+      setNotice('Oturum silindi.');
+      sessions.reload();
+    } catch (error) {
+      setDeleteError(error);
+    }
+  }
+
   function onSaved(saved) {
     setDate(saved.date);
     setRoomId('');
@@ -134,6 +155,7 @@ export default function SessionsPage({ startCreating = false }) {
           {notice}
         </p>
       )}
+      <ErrorMessage error={deleteError} />
       <Resource
         resource={rooms}
         empty="Henüz salon bulunmuyor. Oturum oluşturmak için salon gerekiyor."
@@ -210,6 +232,7 @@ export default function SessionsPage({ startCreating = false }) {
                 setNotice('');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
+              onDelete={handleDelete}
             />
           )}
         </Resource>
