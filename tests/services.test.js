@@ -17,6 +17,7 @@ import {
   createMember, getMemberById, getMemberDue, getMemberLessons, getMemberMonthlyFee, getMembers,
   deleteMember, deleteMemberLesson, updateMember, updateMemberDue, updateMemberLessons, updateMemberMonthlyFee,
 } from '../src/services/member.service.js';
+import { createDue, deleteDue, getDues, updateDueStatus } from '../src/services/due.service.js';
 
 const sessionValues = { date: '2026-12-17', time: '19:30', lessonTypeId: '2', roomId: '3', trainerId: '4' };
 const sessionBody = { date: '2026-12-17', time: '19.30', lessonTypeId: 2, roomId: 3, trainerId: 4 };
@@ -50,6 +51,11 @@ const cases = [
   ['member delete', () => deleteMember(7), '/api/members/deleteMember/7', 'DELETE'],
   ['session delete', () => deleteSession(3), '/api/sessions/deleteSession/3', 'DELETE'],
   ['member lesson delete', () => deleteMemberLesson(4, 2), '/api/members/deleteMemberLesson/4/2', 'DELETE'],
+  ['all dues', () => getDues(), '/api/dues/getDues'],
+  ['filtered dues', () => getDues({ period: '2026-12', status: 'pending' }), '/api/dues/getDues?period=2026-12&status=pending'],
+  ['due creation', () => createDue({ memberId: '3', period: '2026-12', amount: '1000', isPaid: false }), '/api/dues/createDue', 'POST', { memberId: 3, period: '2026-12', amount: 1000, isPaid: false }],
+  ['due status update', () => updateDueStatus(3, '2026-12', true), '/api/dues/updateDueStatus/3/2026-12', 'PUT', { isPaid: true }],
+  ['due delete', () => deleteDue(3, '2026-12'), '/api/dues/deleteDue/3/2026-12', 'DELETE'],
   ['member lessons', () => getMemberLessons(1), '/api/members/getMemberLessons/1'],
   ['empty member lessons update', () => updateMemberLessons(1, []), '/api/members/updateMemberLessons/1', 'PUT', { lessonTypeIds: [] }],
   ['member monthly fee', () => getMemberMonthlyFee(1), '/api/members/getMemberMonthlyFee/1'],
