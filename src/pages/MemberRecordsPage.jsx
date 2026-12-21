@@ -3,6 +3,7 @@ import { useCallback, useState } from 'react';
 import { money, studioDate } from '../api.js';
 import { getLessonTypes } from '../services/catalog.service.js';
 import {
+  deleteMemberLesson,
   getMemberDue,
   getMemberLessons,
   getMemberMonthlyFee,
@@ -12,7 +13,7 @@ import {
   updateMemberMonthlyFee,
 } from '../services/member.service.js';
 import useResource from '../hooks/useResource.js';
-import { PageHeading, Resource } from '../components/Feedback.jsx';
+import { ErrorMessage, PageHeading, Resource } from '../components/Feedback.jsx';
 import EditForm, { amountField } from '../components/EditForm.jsx';
 import Icon from '../components/Icon.jsx';
 
@@ -21,6 +22,22 @@ function Lessons({ memberId }) {
   const loadLessons = useCallback((options) => getMemberLessons(memberId, options), [memberId]);
   const lessons = useResource(loadLessons);
   const [notice, setNotice] = useState('');
+  const [removeError, setRemoveError] = useState(null);
+
+  async function removeLesson(lesson) {
+    // Sadece bu ders kaydı silinir; üye, oturumlar ve diğer dersleri korunur.
+    const ok = window.confirm(`${lesson.name} ders kaydı bu üyeden kaldırılsın mı? Üye ve diğer ders kayıtları korunur.`);
+    if (!ok) return;
+    setNotice('');
+    setRemoveError(null);
+    try {
+      await deleteMemberLesson(memberId, lesson.id);
+      setNotice(`${lesson.name} kaydı kaldırıldı.`);
+      lessons.reload();
+    } catch (error) {
+      setRemoveError(error);
+    }
+  }
   return (
     <section className="panel form-panel">
       <h2>Kayıtlı ders türleri</h2>
@@ -37,11 +54,26 @@ function Lessons({ memberId }) {
           <Resource resource={lessons}>
             {(data) => (
               <>
-                <p className="selection-summary">
-                  {data.lessons.length
-                    ? data.lessons.map((lesson) => lesson.name).join(' · ')
-                    : 'Bu üyenin henüz ders kaydı yok.'}
-                </p>
+                {data.lessons.length ? (
+                  <ul className="lesson-list">
+                    {data.lessons.map((lesson) => (
+                      <li key={lesson.id}>
+                        <span>{lesson.name}</span>
+                        <button
+                          type="button"
+                          className="text-button danger"
+                          onClick={() => removeLesson(lesson)}
+                          aria-label={`${lesson.name} kaydını kaldır`}
+                        >
+                          Kaydı kaldır
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="selection-summary">Bu üyenin henüz ders kaydı yok.</p>
+                )}
+                <ErrorMessage error={removeError} />
                 <EditForm
                   initial={{ lessonTypeIds: data.lessons.map((lesson) => lesson.id) }}
                   fields={[

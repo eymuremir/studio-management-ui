@@ -38,6 +38,11 @@ export function updateMemberLessons(memberId, lessonTypeIds) {
   });
 }
 
+// Üyenin tek bir ders türü kaydını kaldırır; üye ve diğer kayıtları korunur.
+export function deleteMemberLesson(memberId, lessonTypeId) {
+  return request(`/api/members/deleteMemberLesson/${memberId}/${lessonTypeId}`, { method: 'DELETE' });
+}
+
 export function getMemberMonthlyFee(memberId, options) {
   return request(`/api/members/getMemberMonthlyFee/${memberId}`, options);
 }

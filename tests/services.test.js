@@ -7,13 +7,15 @@ import { getDashboardSummary } from '../src/services/dashboard.service.js';
 import {
   createLessonType, createRoom, deleteLessonType, deleteRoom, getLessonTypes, getRooms, updateLessonType, updateRoom,
 } from '../src/services/catalog.service.js';
-import { createSession, getSessionById, getSessions, getTodaySessions, updateSession } from '../src/services/session.service.js';
+import {
+  createSession, deleteSession, getSessionById, getSessions, getTodaySessions, updateSession,
+} from '../src/services/session.service.js';
 import {
   createTrainer, deleteTrainer, getTrainerFee, getTrainers, updateTrainer, updateTrainerFee,
 } from '../src/services/trainer.service.js';
 import {
   createMember, getMemberById, getMemberDue, getMemberLessons, getMemberMonthlyFee, getMembers,
-  deleteMember, updateMember, updateMemberDue, updateMemberLessons, updateMemberMonthlyFee,
+  deleteMember, deleteMemberLesson, updateMember, updateMemberDue, updateMemberLessons, updateMemberMonthlyFee,
 } from '../src/services/member.service.js';
 
 const sessionValues = { date: '2026-12-17', time: '19:30', lessonTypeId: '2', roomId: '3', trainerId: '4' };
@@ -46,6 +48,8 @@ const cases = [
   ['member creation', () => createMember('  Ada Yılmaz  '), '/api/members/createMember', 'POST', { name: 'Ada Yılmaz' }],
   ['member update', () => updateMember(1, '  Ada Yılmaz  '), '/api/members/updateMember/1', 'PUT', { name: 'Ada Yılmaz' }],
   ['member delete', () => deleteMember(7), '/api/members/deleteMember/7', 'DELETE'],
+  ['session delete', () => deleteSession(3), '/api/sessions/deleteSession/3', 'DELETE'],
+  ['member lesson delete', () => deleteMemberLesson(4, 2), '/api/members/deleteMemberLesson/4/2', 'DELETE'],
   ['member lessons', () => getMemberLessons(1), '/api/members/getMemberLessons/1'],
   ['empty member lessons update', () => updateMemberLessons(1, []), '/api/members/updateMemberLessons/1', 'PUT', { lessonTypeIds: [] }],
   ['member monthly fee', () => getMemberMonthlyFee(1), '/api/members/getMemberMonthlyFee/1'],
