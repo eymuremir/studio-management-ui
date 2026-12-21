@@ -1,8 +1,11 @@
-# Pulse Studio Yönetim Paneli
+# Pulse Studio Yönetim Paneli (UI)
 
 - Hazırlayan: Emir Eymür
-- Ders: BPR215 İnternet Programcılığı I
+- Dersler: İnternet Programcılığı I (BPR215) · Yazılım Mimarisi
 - Kullanıcı: Stüdyo yöneticisi
+- API reposu: [eymuremir/studio-management-api](https://github.com/eymuremir/studio-management-api)
+
+Pulse Studio, pilates ve yoga dersleri veren bir stüdyonun yönetim panelidir. Yönetici üyeleri, salonları, eğitmenleri, ders türlerini, ders programını, üye ders kayıtlarını ve aidatları yönetir; haftalık ve aylık tahsilatı bekleyen aidatlardan ayrı görür ve raporu CSV (Excel) olarak indirir. Arayüz verinin tamamını kendi çalıştırdığımız API üzerinden alır; Supabase'e doğrudan bağlanmaz.
 
 ## Salonlar ve dersler
 
@@ -10,27 +13,47 @@
 - Salon 2: Mat Pilates
 - Salon 3: Yoga
 
-Pulse Studio, pilates ve yoga dersleri veren bir stüdyonun yönetim panelidir. Yönetici bugünkü dersleri, üyeleri, eğitmenleri ve aidatları tek ekrandan takip eder.
+## Başlangıç projesi
+
+Bu repo, öğretim elemanının [studio-management-starter](https://github.com/goncakoprulu/studio-management-starter) reposundan başlatıldı. `main` dalı başlangıç kodudur; benim değişikliklerim `developer` dalındadır ve PR ile `main`'e alınır. Hazır gelen kısımlar aşağıda "Başlangıç projesinden gelen bilgiler" başlığı altında korunmuştur.
+
+## Çalıştırma
+
+1. Önce API'yi çalıştırın: [studio-management-api README](https://github.com/eymuremir/studio-management-api#readme) (Supabase bağlantısı dahil).
+2. Bu repoda Node.js 22.12 veya üzeriyle:
+
+   ```sh
+   npm ci
+   npm run dev
+   ```
+
+3. Paneli [http://localhost:5173](http://localhost:5173) adresinde açın. API başka adresteyse `.env.example` dosyasını `.env.local` olarak kopyalayıp `VITE_API_URL` değerini değiştirin.
+4. Kontrol: `npm test` (servislerin doğru adres, yöntem ve veriyle istek gönderdiğini sınar), `npm run build`.
 
 ## Teknik bilgiler
 
-- Node.js: 22.12 veya üzeri (geliştirmede v26.15.0) | npm: 11.21.3
-- react: 19.3.1 | react-dom: 19.3.1
-- vite: 8.4.1 | @vitejs/plugin-react: 6.3.1
-- Dil ve stil: JavaScript, JSX, CSS
-- Branch'ler: main, developer
-- Backend: [Studio Management API](https://github.com/goncakoprulu/studio-management-api) (.NET 10, `http://localhost:5050`)
+- react 19.3.1 · react-dom 19.3.1 · vite 8.4.1 · @vitejs/plugin-react 6.3.1
+- Node.js 22.12+ (geliştirmede v26.15.0) · npm 11.21.3
+- Dil ve stil: JavaScript, JSX, CSS · Dallar: `main`, `developer`
 
-## Arayüzde yaptığım değişiklikler (developer branch)
+## Kendi katkılarım
 
-- Sol menü (`Sidebar`) ve üst çubuk (`Toolbar`) kaldırıldı; yerine üstte yatay menü `TopNav.jsx` yazıldı. Mobilde menü hamburger düğmesiyle açılır.
-- `studio-theme.css` pembe-mor "enerjik fitness" temasıyla baştan yazıldı. Renkler dosyanın başındaki CSS değişkenlerinde (`--pink`, `--violet`, `--ink`).
-- Stüdyo adı `src/data/studioData.js` dosyasından gelir; menü, alt bilgi ve sekme başlığı bu dosyayı okur.
-- Servisler, `api.js` ve backend değiştirilmedi; tüm API istekleri önceki gibi çalışır.
+| Alan | Hazır gelen | Benim eklediğim / değiştirdiğim |
+| --- | --- | --- |
+| Tasarım | Yeşil-bakır tema, sol menü (`Sidebar`) + üst çubuk (`Toolbar`) | Pembe-mor "enerjik fitness" teması (`studio-theme.css`), üstte yatay menü `TopNav.jsx`, mobilde hamburger menü (Escape / arka plan ile kapanır), stüdyo adı `src/data/studioData.js` |
+| Üyeler | Listeleme, arama, ekleme, düzenleme | **Silme**: onay penceresi, kimliğe (id) göre silme, sonuç/hata mesajı |
+| Salon, Eğitmen, Ders Türü | Sadece listeleme (+ eğitmen ücreti) | **Ekleme, düzenleme, silme** (`CatalogPage.jsx` tek bileşen üç sayfa); kayıt kullanımdaysa API'nin 409 mesajı gösterilir |
+| Ders Programı | Listeleme, filtre, ekleme, düzenleme | **Oturum silme** (`ScheduleTable` `onDelete`) |
+| Ders Kayıtları | Kutucuklarla toplu güncelleme | Her ders için **"Kaydı kaldır"** (sadece o kayıt silinir) |
+| Aidatlar | Tek üye + tek dönem formu | **Aidat takibi** paneli (`DuesTracker.jsx`): dönem/durum filtresi, yeni aidat, ödendi ↔ bekliyor, silme, ödeme tarihi sütunu |
+| Raporlar | — | **Raporlar** sayfası (`ReportsPage.jsx`): bu hafta / bu ay tahsilat, bekleyen aidat; **CSV indirme** (ek özellik) |
+| Servisler | dashboard, session, member, trainer, catalog | `due.service.js`, `report.service.js` ve mevcut servislere yeni create/update/delete istekleri; hepsine test |
+
+Her yeni istek ilgili servis dosyasından yapılır; sayfalar adres yazmaz. Örnek akış: `MembersPage.jsx` → `deleteMember(id)` (`member.service.js`) → `request()` (`api.js`) → `DELETE /api/members/deleteMember/{id}`.
 
 ---
 
-## Proje hakkında (başlangıç README)
+## Başlangıç projesinden gelen bilgiler
 
 İzmir Tınaztepe Üniversitesi BPR215 dersinde kullanılan React + Vite stüdyo yönetim paneli. Genel Bakış, Ders Programı, Üyeler ve üye işlemleri, Salonlar, Eğitmenler ve Ders Türleri ekranlarını içerir.
 
@@ -60,6 +83,8 @@ Doğrulamak için Swagger’da `GET /api/members/getMembers` isteğini çalışt
   - `member.service.js` üyeler, ders kayıtları ve aidatları; `trainer.service.js` eğitmenleri ve ücretlerini yönetir.
   - `catalog.service.js` salonları ve ders türlerini listeler.
 - `src/data/studioData.js`: Stüdyonun adı; menü, alt bilgi ve sekme başlığı buradan okur.
+- `src/components/DuesTracker.jsx`: Aidat takibi paneli. `src/pages/ReportsPage.jsx`: Tahsilat raporu ve CSV indirme.
+- `src/services/due.service.js`, `src/services/report.service.js`: Aidat ve rapor istekleri.
 - `src/api.js`: Ortak API adresi, HTTP isteği ve hata işleme.
 - `src/hooks/useResource.js`: Bir servis fonksiyonunu çalıştırır; yükleme, hata, iptal ve yenileme durumlarını yönetir.
 - `src/studio-theme.css`: Renk, tipografi ve ortak görsel kimlik.
