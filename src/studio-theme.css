@@ -204,3 +204,5 @@ tr:hover td { background: #fdf7fb; }
 /* Silme gibi geri alınamaz işlemler kırmızı yazıyla ayrılır. */
 .text-button.danger { color: #d92d4b; }
 .text-button.danger:hover { color: #b0172f; }
+/* Katalog kartlarında Düzenle / Sil satırı kartın altında durur. */
+.catalog-actions { margin-top: 14px; gap: 16px; }

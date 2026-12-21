@@ -4,9 +4,13 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
 import { API_URL, ApiError } from '../src/api.js';
 import { getDashboardSummary } from '../src/services/dashboard.service.js';
-import { getLessonTypes, getRooms } from '../src/services/catalog.service.js';
+import {
+  createLessonType, createRoom, deleteLessonType, deleteRoom, getLessonTypes, getRooms, updateLessonType, updateRoom,
+} from '../src/services/catalog.service.js';
 import { createSession, getSessionById, getSessions, getTodaySessions, updateSession } from '../src/services/session.service.js';
-import { getTrainerFee, getTrainers, updateTrainerFee } from '../src/services/trainer.service.js';
+import {
+  createTrainer, deleteTrainer, getTrainerFee, getTrainers, updateTrainer, updateTrainerFee,
+} from '../src/services/trainer.service.js';
 import {
   createMember, getMemberById, getMemberDue, getMemberLessons, getMemberMonthlyFee, getMembers,
   deleteMember, updateMember, updateMemberDue, updateMemberLessons, updateMemberMonthlyFee,
@@ -19,6 +23,15 @@ const cases = [
   ['dashboard summary', () => getDashboardSummary(), '/api/dashboard/getDashboardSummary'],
   ['rooms', () => getRooms(), '/api/rooms/getRooms'],
   ['lesson types', () => getLessonTypes(), '/api/lesson-types/getLessonTypes'],
+  ['room creation', () => createRoom('  Denge Salonu '), '/api/rooms/createRoom', 'POST', { name: 'Denge Salonu' }],
+  ['room update', () => updateRoom(4, 'Salon 4'), '/api/rooms/updateRoom/4', 'PUT', { name: 'Salon 4' }],
+  ['room delete', () => deleteRoom(4), '/api/rooms/deleteRoom/4', 'DELETE'],
+  ['lesson type creation', () => createLessonType('Hip Hop'), '/api/lesson-types/createLessonType', 'POST', { name: 'Hip Hop' }],
+  ['lesson type update', () => updateLessonType(4, 'Yin Yoga'), '/api/lesson-types/updateLessonType/4', 'PUT', { name: 'Yin Yoga' }],
+  ['lesson type delete', () => deleteLessonType(4), '/api/lesson-types/deleteLessonType/4', 'DELETE'],
+  ['trainer creation', () => createTrainer(' Mert ', '575.5'), '/api/trainers/createTrainer', 'POST', { name: 'Mert', hourlyFee: 575.5 }],
+  ['trainer update', () => updateTrainer(5, 'Mert Hoca'), '/api/trainers/updateTrainer/5', 'PUT', { name: 'Mert Hoca' }],
+  ['trainer delete', () => deleteTrainer(5), '/api/trainers/deleteTrainer/5', 'DELETE'],
   ['trainers', () => getTrainers(), '/api/trainers/getTrainers'],
   ['trainer fee', () => getTrainerFee(2), '/api/trainers/getTrainerFee/2'],
   ['trainer fee update', () => updateTrainerFee(2, '400.25'), '/api/trainers/updateTrainerFee/2', 'PUT', { hourlyFee: 400.25 }],
