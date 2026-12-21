@@ -22,6 +22,11 @@ export function updateMember(memberId, name) {
   });
 }
 
+// Silme isteği üyenin numarasıyla (id) gider; aynı adlı başka üye etkilenmez.
+export function deleteMember(memberId) {
+  return request(`/api/members/deleteMember/${memberId}`, { method: 'DELETE' });
+}
+
 export function getMemberLessons(memberId, options) {
   return request(`/api/members/getMemberLessons/${memberId}`, options);
 }

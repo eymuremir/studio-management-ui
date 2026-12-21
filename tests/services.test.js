@@ -9,7 +9,7 @@ import { createSession, getSessionById, getSessions, getTodaySessions, updateSes
 import { getTrainerFee, getTrainers, updateTrainerFee } from '../src/services/trainer.service.js';
 import {
   createMember, getMemberById, getMemberDue, getMemberLessons, getMemberMonthlyFee, getMembers,
-  updateMember, updateMemberDue, updateMemberLessons, updateMemberMonthlyFee,
+  deleteMember, updateMember, updateMemberDue, updateMemberLessons, updateMemberMonthlyFee,
 } from '../src/services/member.service.js';
 
 const sessionValues = { date: '2026-12-17', time: '19:30', lessonTypeId: '2', roomId: '3', trainerId: '4' };
@@ -32,6 +32,7 @@ const cases = [
   ['member detail', () => getMemberById(1), '/api/members/getMemberById/1'],
   ['member creation', () => createMember('  Ada Yılmaz  '), '/api/members/createMember', 'POST', { name: 'Ada Yılmaz' }],
   ['member update', () => updateMember(1, '  Ada Yılmaz  '), '/api/members/updateMember/1', 'PUT', { name: 'Ada Yılmaz' }],
+  ['member delete', () => deleteMember(7), '/api/members/deleteMember/7', 'DELETE'],
   ['member lessons', () => getMemberLessons(1), '/api/members/getMemberLessons/1'],
   ['empty member lessons update', () => updateMemberLessons(1, []), '/api/members/updateMemberLessons/1', 'PUT', { lessonTypeIds: [] }],
   ['member monthly fee', () => getMemberMonthlyFee(1), '/api/members/getMemberMonthlyFee/1'],

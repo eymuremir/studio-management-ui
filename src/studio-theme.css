@@ -200,3 +200,7 @@ tr:hover td { background: #fdf7fb; }
   .studio-motion { display: none; }
   .catalog-grid { grid-template-columns: 1fr; }
 }
+
+/* Silme gibi geri alınamaz işlemler kırmızı yazıyla ayrılır. */
+.text-button.danger { color: #d92d4b; }
+.text-button.danger:hover { color: #b0172f; }
