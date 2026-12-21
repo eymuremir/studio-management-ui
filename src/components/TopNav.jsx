@@ -1,6 +1,7 @@
 // Üst menü: logo, sayfa bağlantıları ve hızlı "Yeni oturum" düğmesi.
 // Eski Sidebar (sol menü) ve Toolbar (üst çubuk) bu tek bileşende birleşti.
 import Icon from './Icon.jsx';
+import { studio } from '../data/studioData.js';
 
 const groups = [
   { label: 'Günlük işler', links: [
@@ -20,7 +21,7 @@ export default function TopNav({ page, menuOpen, toggleMenu, onNavigate }) {
     <div className="topnav-bar">
       <a className="brand" href="#home" onClick={onNavigate}>
         <span className="brand-mark"><Icon name="studio" size={22} /></span>
-        <span className="brand-text">STUDIO<span className="brand-caption">PILATES</span></span>
+        <span className="brand-text">{studio.brand}<span className="brand-caption">{studio.caption}</span></span>
       </a>
 
       <nav id="main-navigation" aria-label="Ana menü" className={`topnav-links ${menuOpen ? 'is-open' : ''}`}>

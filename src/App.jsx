@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import DashboardLayout from './layouts/DashboardLayout.jsx';
 import { navigation } from './components/TopNav.jsx';
+import { studio } from './data/studioData.js';
 import HomePage from './pages/HomePage.jsx';
 import CatalogPage from './pages/CatalogPage.jsx';
 import SessionsPage from './pages/SessionsPage.jsx';
@@ -16,7 +17,7 @@ export default function App() {
     return () => window.removeEventListener('hashchange', navigate);
   }, []);
   const [page, memberId] = route.split('/');
-  useEffect(() => { document.title = `${navigation.find(([id]) => id === page)?.[1] || 'Sayfa bulunamadı'} · Studio`; }, [page]);
+  useEffect(() => { document.title = `${navigation.find(([id]) => id === page)?.[1] || 'Sayfa bulunamadı'} · ${studio.name}`; }, [page]);
   let content;
   if (page === 'home') content = <HomePage/>;
   else if (['rooms', 'trainers', 'lessons'].includes(page)) content = <CatalogPage key={page} kind={page}/>;
