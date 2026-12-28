@@ -22,6 +22,11 @@ export function updateMember(memberId, name) {
   });
 }
 
+// Silme isteği üyenin numarasıyla (id) gider; aynı adlı başka üye etkilenmez.
+export function deleteMember(memberId) {
+  return request(`/api/members/deleteMember/${memberId}`, { method: 'DELETE' });
+}
+
 export function getMemberLessons(memberId, options) {
   return request(`/api/members/getMemberLessons/${memberId}`, options);
 }
@@ -31,6 +36,11 @@ export function updateMemberLessons(memberId, lessonTypeIds) {
     method: 'PUT',
     body: { lessonTypeIds },
   });
+}
+
+// Üyenin tek bir ders türü kaydını kaldırır; üye ve diğer kayıtları korunur.
+export function deleteMemberLesson(memberId, lessonTypeId) {
+  return request(`/api/members/deleteMemberLesson/${memberId}/${lessonTypeId}`, { method: 'DELETE' });
 }
 
 export function getMemberMonthlyFee(memberId, options) {
