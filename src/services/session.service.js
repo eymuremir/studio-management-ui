@@ -40,3 +40,19 @@ export function updateSession(id, values) {
 export function deleteSession(sessionId) {
   return request(`/api/sessions/deleteSession/${sessionId}`, { method: 'DELETE' });
 }
+
+// Bir oturumun kayıtlı üyeleri: listeleme, ekleme ve tek kaydı kaldırma.
+export function getSessionMembers(sessionId, options) {
+  return request(`/api/sessions/getSessionMembers/${sessionId}`, options);
+}
+
+export function addSessionMember(sessionId, memberId) {
+  return request(`/api/sessions/addSessionMember/${sessionId}`, {
+    method: 'POST',
+    body: { memberId: Number(memberId) },
+  });
+}
+
+export function deleteSessionMember(sessionId, memberId) {
+  return request(`/api/sessions/deleteSessionMember/${sessionId}/${memberId}`, { method: 'DELETE' });
+}

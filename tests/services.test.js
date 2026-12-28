@@ -8,7 +8,8 @@ import {
   createLessonType, createRoom, deleteLessonType, deleteRoom, getLessonTypes, getRooms, updateLessonType, updateRoom,
 } from '../src/services/catalog.service.js';
 import {
-  createSession, deleteSession, getSessionById, getSessions, getTodaySessions, updateSession,
+  addSessionMember, createSession, deleteSession, deleteSessionMember, getSessionById, getSessionMembers, getSessions,
+  getTodaySessions, updateSession,
 } from '../src/services/session.service.js';
 import {
   createTrainer, deleteTrainer, getTrainerFee, getTrainers, updateTrainer, updateTrainerFee,
@@ -42,6 +43,9 @@ const cases = [
   ['today’s sessions', () => getTodaySessions(), '/api/sessions/getTodaySessions'],
   ['all sessions', () => getSessions({ date: '', roomId: '' }), '/api/sessions/getSessions'],
   ['filtered sessions', () => getSessions({ date: '2026-12-17', roomId: 3 }), '/api/sessions/getSessions?date=2026-12-17&roomId=3'],
+  ['session members', () => getSessionMembers(3), '/api/sessions/getSessionMembers/3'],
+  ['session member add', () => addSessionMember(3, '5'), '/api/sessions/addSessionMember/3', 'POST', { memberId: 5 }],
+  ['session member delete', () => deleteSessionMember(3, 5), '/api/sessions/deleteSessionMember/3/5', 'DELETE'],
   ['session detail', () => getSessionById(3), '/api/sessions/getSessionById/3'],
   ['session creation', () => createSession(sessionValues), '/api/sessions/createSession', 'POST', sessionBody],
   ['session update', () => updateSession(3, sessionValues), '/api/sessions/updateSession/3', 'PUT', sessionBody],

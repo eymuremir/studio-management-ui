@@ -43,7 +43,7 @@ Bu repo, öğretim elemanının [studio-management-starter](https://github.com/g
 | Tasarım | Yeşil-bakır tema, sol menü (`Sidebar`) + üst çubuk (`Toolbar`) | Pembe-mor "enerjik fitness" teması (`studio-theme.css`), üstte yatay menü `TopNav.jsx`, mobilde hamburger menü (Escape / arka plan ile kapanır), stüdyo adı `src/data/studioData.js` |
 | Üyeler | Listeleme, arama, ekleme, düzenleme | **Silme**: onay penceresi, kimliğe (id) göre silme, sonuç/hata mesajı |
 | Salon, Eğitmen, Ders Türü | Sadece listeleme (+ eğitmen ücreti) | **Ekleme, düzenleme, silme** (`CatalogPage.jsx` tek bileşen üç sayfa); kayıt kullanımdaysa API'nin 409 mesajı gösterilir |
-| Ders Programı | Listeleme, filtre, ekleme, düzenleme | **Oturum silme** (`ScheduleTable` `onDelete`) |
+| Ders Programı | Listeleme, filtre, ekleme, düzenleme | **Oturum silme** (`ScheduleTable` `onDelete`); **oturuma üye ekleme ve yanlış kaydı kaldırma** (`SessionMembers.jsx`); salon veya eğitmen doluysa API'nin 409 mesajı gösterilir |
 | Ders Kayıtları | Kutucuklarla toplu güncelleme | Her ders için **"Kaydı kaldır"** (sadece o kayıt silinir) |
 | Aidatlar | Tek üye + tek dönem formu | **Aidat takibi** paneli (`DuesTracker.jsx`): dönem/durum filtresi, yeni aidat, ödendi ↔ bekliyor, silme, ödeme tarihi sütunu |
 | Raporlar | — | **Raporlar** sayfası (`ReportsPage.jsx`): bu hafta / bu ay tahsilat, bekleyen aidat; **CSV indirme** (ek özellik) |
@@ -83,7 +83,7 @@ Doğrulamak için Swagger’da `GET /api/members/getMembers` isteğini çalışt
   - `member.service.js` üyeler, ders kayıtları ve aidatları; `trainer.service.js` eğitmenleri ve ücretlerini yönetir.
   - `catalog.service.js` salonları ve ders türlerini listeler.
 - `src/data/studioData.js`: Stüdyonun adı; menü, alt bilgi ve sekme başlığı buradan okur.
-- `src/components/DuesTracker.jsx`: Aidat takibi paneli. `src/pages/ReportsPage.jsx`: Tahsilat raporu ve CSV indirme.
+- `src/components/SessionMembers.jsx`: Seçilen oturumun üyeleri. `src/components/DuesTracker.jsx`: Aidat takibi paneli. `src/pages/ReportsPage.jsx`: Tahsilat raporu ve CSV indirme.
 - `src/services/due.service.js`, `src/services/report.service.js`: Aidat ve rapor istekleri.
 - `src/api.js`: Ortak API adresi, HTTP isteği ve hata işleme.
 - `src/hooks/useResource.js`: Bir servis fonksiyonunu çalıştırır; yükleme, hata, iptal ve yenileme durumlarını yönetir.

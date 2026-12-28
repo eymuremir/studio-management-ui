@@ -14,6 +14,7 @@ import useResource from '../hooks/useResource.js';
 import { ErrorMessage, PageHeading, Resource } from '../components/Feedback.jsx';
 import EditForm from '../components/EditForm.jsx';
 import ScheduleTable from '../components/ScheduleTable.jsx';
+import SessionMembers from '../components/SessionMembers.jsx';
 import Icon from '../components/Icon.jsx';
 
 function SessionForm({ session, rooms, onSaved, onCancel }) {
@@ -95,6 +96,8 @@ export default function SessionsPage({ startCreating = false }) {
   const [date, setDate] = useState(studioDate());
   const [roomId, setRoomId] = useState('');
   const [editing, setEditing] = useState(startCreating ? {} : null);
+  // Üye listesi açık olan oturum; null ise panel kapalıdır.
+  const [membersOf, setMembersOf] = useState(null);
   const [notice, setNotice] = useState('');
   const rooms = useResource(getRooms);
   const loadSessions = useCallback(
@@ -115,6 +118,7 @@ export default function SessionsPage({ startCreating = false }) {
     try {
       await deleteSession(session.id);
       if (editing?.id === session.id) setEditing(null);
+      if (membersOf?.id === session.id) setMembersOf(null);
       setNotice('Oturum silindi.');
       sessions.reload();
     } catch (error) {
@@ -143,6 +147,7 @@ export default function SessionsPage({ startCreating = false }) {
           className="button primary"
           onClick={() => {
             setEditing({});
+            setMembersOf(null);
             setNotice('');
           }}
         >
@@ -215,6 +220,9 @@ export default function SessionsPage({ startCreating = false }) {
           </>
         )}
       </Resource>
+      {membersOf && (
+        <SessionMembers key={membersOf.id} session={membersOf} onClose={() => setMembersOf(null)} />
+      )}
       <section className="panel">
         <div className="panel-heading">
           <h2>Planlanan dersler</h2>
@@ -229,6 +237,13 @@ export default function SessionsPage({ startCreating = false }) {
               showDate
               onEdit={(session) => {
                 setEditing(session);
+                setMembersOf(null);
+                setNotice('');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              onMembers={(session) => {
+                setMembersOf(session);
+                setEditing(null);
                 setNotice('');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
