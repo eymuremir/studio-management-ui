@@ -15,7 +15,7 @@ Flow Studio, pilates ve yoga dersleri veren bir stüdyonun yönetim panelidir. Y
 
 ## Başlangıç projesi
 
-Bu repo, öğretim elemanının [studio-management-starter](https://github.com/goncakoprulu/studio-management-starter) reposundan başlatıldı. `main` dalı başlangıç kodudur; benim değişikliklerim `developer` dalındadır ve PR ile `main`'e alınır. Hazır gelen kısımlar aşağıda "Başlangıç projesinden gelen bilgiler" başlığı altında korunmuştur.
+Bu repo, öğretim elemanının [studio-management-starter](https://github.com/goncakoprulu/studio-management-starter) reposundan başlatıldı. Değişikliklerimi `developer` dalında geliştirdim ve PR ile `main`'e aldım. Hazır gelen kısımlar aşağıda "Başlangıç projesinden gelen bilgiler" başlığı altında korunmuştur.
 
 ## Çalıştırma
 

@@ -49,7 +49,7 @@ export default function ReportsPage() {
       <Resource resource={report}>
         {(data) => (
           <>
-            <section className="stats-grid" aria-label="Tahsilat özeti">
+            <section className="stats-grid report-grid" aria-label="Tahsilat özeti">
               <ReportCard tone="purple" label="Bu hafta tahsilat" amount={data.weekCollected} count={data.weekPaidCount}
                 caption={`${dateLabel(data.weekStart)} – ${dateLabel(data.weekEnd)}`} />
               <ReportCard tone="blue" label="Bu ay tahsilat" amount={data.monthCollected} count={data.monthPaidCount}

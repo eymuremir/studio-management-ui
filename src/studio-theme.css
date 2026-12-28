@@ -245,6 +245,9 @@ tr:hover td { background: #f3faf5; }
 .dues-notice { margin: 0 24px 16px; }
 .dues-error .feedback { margin: 0 24px 16px; }
 /* Raporlar sayfası */
+/* Tutarlar uzun olduğu için kartlar daralınca alt satıra geçer. */
+.report-grid { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin-bottom: 24px; }
+.report-card .stat-value { font-size: 1.9rem; }
 .report-card { cursor: default; }
 .report-card:hover { transform: none; }
 .report-hint { align-self: center; margin: 0; }
