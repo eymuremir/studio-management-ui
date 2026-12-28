@@ -43,7 +43,7 @@ function Lessons({ memberId }) {
     <section className="panel form-panel">
       <h2>Kayıtlı ders türleri</h2>
       <p className="muted">
-        Üyenin ders türü kayıtlarıdır. Belirli bir oturuma üye eklemek için Ders Programı’nda “Üyeler”e basın.
+        Üyenin ders türü kayıtlarıdır. Belirli bir oturuma üye eklemek için Ders Programı’nda oturuma basın.
       </p>
       {notice && (
         <p className="success" role="status">

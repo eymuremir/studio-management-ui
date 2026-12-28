@@ -48,30 +48,24 @@ export default function HomePage() {
           <a className="button studio-action-outline" href="#members/new"><Icon name="member-add" size={18} /> Yeni üye</a>
         </div>
       </div>
-      {/* Süs görseli: pembe-mor halkalar, çapraz çizgiler ve bir nabız çizgisi. */}
+      {/* Süs görseli: yeşil halkalar, çapraz çizgiler ve logodaki dalgalar. */}
       <svg className="studio-motion" viewBox="0 0 420 236" fill="none" aria-hidden="true">
         <defs>
-          <linearGradient id="studio-glow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#ff3d8b" /><stop offset="1" stopColor="#7b2ff7" /></linearGradient>
+          <linearGradient id="studio-glow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#3fae78" /><stop offset="1" stopColor="#17697a" /></linearGradient>
           <pattern id="studio-stripes" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><path d="M0 0v14" stroke="#ffffff" strokeOpacity=".07" strokeWidth="6" /></pattern>
         </defs>
         <path fill="url(#studio-stripes)" d="M0 0h420v236H0z" />
         <circle cx="300" cy="118" r="92" fill="url(#studio-glow)" />
-        <circle cx="300" cy="118" r="70" stroke="#1c0d2e" strokeOpacity=".35" strokeWidth="10" />
-        <circle cx="372" cy="40" r="22" fill="#c026d3" opacity=".85" />
-        <circle cx="210" cy="205" r="12" fill="#ff3d8b" />
-        <path d="M0 150h120l16-38 22 80 20-112 18 70h70l14-24 14 24h126" stroke="#ffffff" strokeWidth="3.2" strokeLinejoin="round" strokeLinecap="round" />
-        <path d="M0 176h420" stroke="#ffffff" strokeOpacity=".12" strokeDasharray="2 9" />
+        <circle cx="300" cy="118" r="70" stroke="#10291e" strokeOpacity=".35" strokeWidth="10" />
+        <circle cx="372" cy="40" r="22" fill="#8fb339" opacity=".85" />
+        <circle cx="210" cy="205" r="12" fill="#6fdca0" />
+        <path d="M0 88c35-34 70-34 105 0s70 34 105 0 70-34 105 0 70 34 105 0" stroke="#ffffff" strokeWidth="3.2" />
+        <path d="M0 118c35-34 70-34 105 0s70 34 105 0 70-34 105 0 70 34 105 0" stroke="#6fdca0" strokeWidth="3.2" />
+        <path d="M0 148c35-34 70-34 105 0s70 34 105 0 70-34 105 0 70 34 105 0" stroke="#ffffff" strokeWidth="3.2" />
       </svg>
     </section>
 
-    <section aria-label="Stüdyo özeti" className="studio-overview">
-      <Resource resource={summary}>{(data) => <div className="stats-grid">
-        <StatCard label="Salon" value={data.rooms} icon="rooms" tone="purple" href="#rooms" />
-        <StatCard label="Üye" value={data.members} icon="members" tone="blue" href="#members" />
-        <StatCard label="Eğitmen" value={data.trainers} icon="trainers" tone="green" href="#trainers" />
-      </div>}</Resource>
-    </section>
-
+    <div className="home-grid">
     <section className="panel schedule-panel" aria-labelledby="today-title">
       <div className="panel-heading">
         <div><span className="eyebrow">DERS PROGRAMI</span><h2 id="today-title">Bugünkü oturumlar</h2></div>
@@ -85,5 +79,13 @@ export default function HomePage() {
       </Resource>
       <div className="panel-footnote">Saatler Türkiye saatine göre gösterilir.<span className="mobile-table-note"> Tabloyu yana kaydırabilirsiniz.</span></div>
     </section>
+    <section aria-label="Stüdyo özeti" className="studio-overview">
+      <Resource resource={summary}>{(data) => <div className="stats-grid">
+        <StatCard label="Salon" value={data.rooms} icon="rooms" tone="purple" href="#rooms" />
+        <StatCard label="Üye" value={data.members} icon="members" tone="blue" href="#members" />
+        <StatCard label="Eğitmen" value={data.trainers} icon="trainers" tone="green" href="#trainers" />
+      </div>}</Resource>
+    </section>
+    </div>
   </>;
 }

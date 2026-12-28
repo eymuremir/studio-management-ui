@@ -1,11 +1,11 @@
-# Pulse Studio Yönetim Paneli (UI)
+# Flow Studio Yönetim Paneli (UI)
 
 - Hazırlayan: Emir Eymür
 - Dersler: İnternet Programcılığı I (BPR215) · Yazılım Mimarisi
 - Kullanıcı: Stüdyo yöneticisi
 - API reposu: [eymuremir/studio-management-api](https://github.com/eymuremir/studio-management-api)
 
-Pulse Studio, pilates ve yoga dersleri veren bir stüdyonun yönetim panelidir. Yönetici üyeleri, salonları, eğitmenleri, ders türlerini, ders programını, üye ders kayıtlarını ve aidatları yönetir; haftalık ve aylık tahsilatı bekleyen aidatlardan ayrı görür ve raporu CSV (Excel) olarak indirir. Arayüz verinin tamamını kendi çalıştırdığımız API üzerinden alır; Supabase'e doğrudan bağlanmaz.
+Flow Studio, pilates ve yoga dersleri veren bir stüdyonun yönetim panelidir. Yönetici üyeleri, salonları, eğitmenleri, ders türlerini, ders programını, üye ders kayıtlarını ve aidatları yönetir; haftalık ve aylık tahsilatı bekleyen aidatlardan ayrı görür ve raporu CSV (Excel) olarak indirir. Arayüz verinin tamamını kendi çalıştırdığımız API üzerinden alır; Supabase'e doğrudan bağlanmaz.
 
 ## Salonlar ve dersler
 
@@ -40,10 +40,10 @@ Bu repo, öğretim elemanının [studio-management-starter](https://github.com/g
 
 | Alan | Hazır gelen | Benim eklediğim / değiştirdiğim |
 | --- | --- | --- |
-| Tasarım | Yeşil-bakır tema, sol menü (`Sidebar`) + üst çubuk (`Toolbar`) | Pembe-mor "enerjik fitness" teması (`studio-theme.css`), üstte yatay menü `TopNav.jsx`, mobilde hamburger menü (Escape / arka plan ile kapanır), stüdyo adı `src/data/studioData.js` |
+| Tasarım | Yeşil-bakır tema, sol menü (`Sidebar`) + üst çubuk (`Toolbar`) | "Orman" teması (`studio-theme.css`), solda simgeli ince menü `NavRail.jsx`, telefonda üst çubuk + açılır menü (Escape / arka plan ile kapanır), seçilen kaydın düğmelerini gösteren **yan panel** `SidePanel.jsx`, logo `Logo.jsx`, stüdyo adı `src/data/studioData.js` |
 | Üyeler | Listeleme, arama, ekleme, düzenleme | **Silme**: onay penceresi, kimliğe (id) göre silme, sonuç/hata mesajı |
 | Salon, Eğitmen, Ders Türü | Sadece listeleme (+ eğitmen ücreti) | **Ekleme, düzenleme, silme** (`CatalogPage.jsx` tek bileşen üç sayfa); kayıt kullanımdaysa API'nin 409 mesajı gösterilir |
-| Ders Programı | Listeleme, filtre, ekleme, düzenleme | **Oturum silme** (`ScheduleTable` `onDelete`); **oturuma üye ekleme ve yanlış kaydı kaldırma** (`SessionMembers.jsx`); salon veya eğitmen doluysa API'nin 409 mesajı gösterilir |
+| Ders Programı | Listeleme, filtre, ekleme, düzenleme | **Oturum silme** (seçilen oturumun yan panelinden); **oturuma üye ekleme ve yanlış kaydı kaldırma** (`SessionMembers.jsx`); salon veya eğitmen doluysa API'nin 409 mesajı gösterilir |
 | Ders Kayıtları | Kutucuklarla toplu güncelleme | Her ders için **"Kaydı kaldır"** (sadece o kayıt silinir) |
 | Aidatlar | Tek üye + tek dönem formu | **Aidat takibi** paneli (`DuesTracker.jsx`): dönem/durum filtresi, yeni aidat, ödendi ↔ bekliyor, silme, ödeme tarihi sütunu |
 | Raporlar | — | **Raporlar** sayfası (`ReportsPage.jsx`): bu hafta / bu ay tahsilat, bekleyen aidat; **CSV indirme** (ek özellik) |
@@ -76,8 +76,8 @@ Doğrulamak için Swagger’da `GET /api/members/getMembers` isteğini çalışt
 ## Dosya düzeni
 
 - `src/pages/`: Sayfaların içerikleri ve ekran akışları.
-- `src/layouts/DashboardLayout.jsx`: Üst menü (TopNav), sayfa içeriği ve footer için ortak yerleşim; mobilde menünün açılıp kapanmasını yönetir.
-- `src/components/`: TopNav, StatCard ve ScheduleTable gibi tekrar kullanılan parçalar.
+- `src/layouts/DashboardLayout.jsx`: Menü (NavRail), sayfa içeriği ve footer için ortak yerleşim; mobilde menünün açılıp kapanmasını yönetir.
+- `src/components/`: NavRail, SidePanel, Logo, StatCard ve ScheduleTable gibi tekrar kullanılan parçalar.
 - `src/services/`: İstek adresleri, HTTP yöntemleri ve gönderilecek veri; her konu kendi servisinde.
   - `dashboard.service.js` genel bakış özetini, `session.service.js` ders programını ve oturum işlemlerini yönetir.
   - `member.service.js` üyeler, ders kayıtları ve aidatları; `trainer.service.js` eğitmenleri ve ücretlerini yönetir.

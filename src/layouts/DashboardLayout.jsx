@@ -1,7 +1,7 @@
-// Ortak üst menüyü ve alt bilgiyi korur; children içine o anki sayfa gelir.
-// Yeni yerleşim: sol menü yerine sayfanın üstünde yatay bir menü var.
+// Ortak menüyü ve alt bilgiyi korur; children içine o anki sayfa gelir.
+// Menü geniş ekranda solda ince bir şerit, telefonda üst çubuktur.
 import { useEffect, useRef, useState } from 'react';
-import TopNav from '../components/TopNav.jsx';
+import NavRail from '../components/NavRail.jsx';
 import AppFooter from '../components/AppFooter.jsx';
 
 export default function DashboardLayout({ page, children }) {
@@ -29,7 +29,7 @@ export default function DashboardLayout({ page, children }) {
       event.preventDefault();
       contentRef.current?.focus();
     }}>İçeriğe geç</a>
-    <TopNav page={page} menuOpen={menuOpen}
+    <NavRail page={page} menuOpen={menuOpen}
       toggleMenu={() => menuOpen ? closeMenu(true) : setMenuOpen(true)}
       onNavigate={() => {
         if (menuOpen) {

@@ -1,6 +1,5 @@
 // Seçilen oturumun kayıtlı üyelerini gösterir; oturuma üye ekler ve yanlış kaydı kaldırır.
 import { useCallback, useState } from 'react';
-import { dateLabel } from '../api.js';
 import { getMembers } from '../services/member.service.js';
 import {
   addSessionMember,
@@ -11,8 +10,8 @@ import useResource from '../hooks/useResource.js';
 import { ErrorMessage, Resource } from './Feedback.jsx';
 import EditForm from './EditForm.jsx';
 
-export default function SessionMembers({ session, onClose }) {
-  // Oturum kimliği, tabloda "Üyeler" düğmesine basılan satırdan gelir.
+export default function SessionMembers({ session }) {
+  // Oturum kimliği, programda seçilen satırdan gelir.
   const loadRegistered = useCallback(
     (options) => getSessionMembers(session.id, options),
     [session.id],
@@ -39,12 +38,8 @@ export default function SessionMembers({ session, onClose }) {
   }
 
   return (
-    <section className="panel form-panel">
-      <h2>Oturumun üyeleri</h2>
-      <p className="muted">
-        {session.lesson} · {dateLabel(session.date)} {session.time} · {session.room} ·{' '}
-        {session.trainer}
-      </p>
+    <section className="panel-section">
+      <h3>Oturumun üyeleri</h3>
       {notice && (
         <p className="success" role="status">
           {notice}
@@ -97,7 +92,6 @@ export default function SessionMembers({ session, onClose }) {
                       },
                     ]}
                     label="Oturuma ekle"
-                    onCancel={onClose}
                     onSave={async (values) => {
                       setNotice('');
                       setRemoveError(null);
